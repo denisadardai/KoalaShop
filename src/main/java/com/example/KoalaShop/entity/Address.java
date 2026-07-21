@@ -58,5 +58,5 @@ public class Address extends BaseEntity {
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_address_user")
     )
-    private User user;
+    private User user;  // many addresses to one user
 }

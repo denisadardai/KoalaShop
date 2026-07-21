@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="db/changelog/changes/001-create-users.xml"/>
+    <include file="db/changelog/changes/002-create-users-roles.xml"/>
+    <include file="db/changelog/changes/003-create-brands.xml"/>
+    <include file="db/changelog/changes/004-create-categories.xml"/>
+    <include file="db/changelog/changes/005-create-products.xml"/>
+    <include file="db/changelog/changes/006-create-addresses.xml"/>
+    <include file="db/changelog/changes/007-create-carts.xml"/>
+    <include file="db/changelog/changes/008-create-cart-items.xml"/>
+    <include file="db/changelog/changes/009-create-orders.xml"/>
+    <include file="db/changelog/changes/010-create-order-items.xml"/>
+    <include file="db/changelog/changes/011-add-timestamp-defaults.xml"/>
+
+</databaseChangeLog>
