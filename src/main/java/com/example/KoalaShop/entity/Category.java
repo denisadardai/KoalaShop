@@ -1,12 +1,17 @@
 package com.example.KoalaShop.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "categories")
+@Table(
+        name = "categories",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        columnNames = {"main_category", "subcategory"}
+                )
+        }
+)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -14,9 +19,9 @@ import lombok.*;
 @Builder
 public class Category extends BaseEntity {
 
-    @Column(nullable = false, unique = true, length = 100)
-    private String name;
+    @Enumerated(EnumType.STRING)
+    private MainCategory mainCategory;
 
-    @Column(length = 500)
-    private String description;
+    @Enumerated(EnumType.STRING)
+    private Subcategory subcategory;
 }

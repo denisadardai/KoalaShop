@@ -23,23 +23,24 @@ public final class ProductMapper {
                 product.getActive(),
                 product.getWeight(),
                 product.getImageUrl(),
-                product.getCategory().getName(),
-                product.getBrand().getName(),
+                product.getCategory().getMainCategory() == null ? null : product.getCategory().getMainCategory().getDisplayName(),
+                product.getCategory().getSubcategory() == null ? null : product.getCategory().getSubcategory().getDisplayName(),
+                product.getBrand() == null ? null : product.getBrand().getDisplayName(),
                 product.getCreatedAt(),
                 product.getUpdatedAt()
         );
     }
 
-    public static Product toEntity(ProductRequest request,
-                                   Category category,
-                                   Brand brand) {
+    public static Product toEntity(ProductRequest request, Category category, Brand brand) {
         return Product.builder()
                 .name(request.name())
                 .description(request.description())
                 .price(request.price())
+                .currency(request.currency())
                 .stockQuantity(request.stockQuantity())
                 .sku(request.sku())
                 .weight(request.weight())
+                .unitOfMeasure(request.unitOfMeasure())
                 .imageUrl(request.imageUrl())
                 .active(true)
                 .category(category)

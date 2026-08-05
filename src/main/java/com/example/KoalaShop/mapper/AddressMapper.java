@@ -48,7 +48,7 @@ public final class AddressMapper {
                 .streetNumber(request.streetNumber())
                 .apartment(request.apartment())
                 .postalCode(request.postalCode())
-                .defaultAddress(request.defaultAddress() == null ? false : request.defaultAddress())
+                .defaultAddress(request.defaultAddress() != null && request.defaultAddress())
                 .phoneNumber(request.phoneNumber())
                 .recipientFirstName(request.recipientFirstName())
                 .recipientLastName(request.recipientLastName())

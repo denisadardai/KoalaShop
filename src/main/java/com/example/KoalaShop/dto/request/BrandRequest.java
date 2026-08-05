@@ -1,8 +1,9 @@
 package com.example.KoalaShop.dto.request;
 
+import com.example.KoalaShop.entity.Brand;
+
 public record BrandRequest(
-        String name,
-        String description
+        Brand name
 ) {
 }
 

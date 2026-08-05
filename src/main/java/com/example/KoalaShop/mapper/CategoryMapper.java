@@ -18,8 +18,8 @@ public final class CategoryMapper {
 
         return new CategoryResponse(
                 category.getId(),
-                category.getName(),
-                category.getDescription(),
+                category.getMainCategory().getDisplayName(),
+                category.getSubcategory().getDisplayName(),
                 category.getCreatedAt(),
                 category.getUpdatedAt()
         );
@@ -32,15 +32,15 @@ public final class CategoryMapper {
         }
 
         return Category.builder()
-                .name(request.name())
-                .description(request.description())
+                .mainCategory(request.mainCategory())
+                .subcategory(request.subcategory())
                 .build();
     }
 
-    public static void update(Category category,
-                              CategoryRequest request) {
-
-        category.setName(request.name());
-        category.setDescription(request.description());
-    }
+//    public static void update(Category category,
+//                              CategoryRequest request) {
+//
+//        category.setName(request.name());
+//        category.setDescription(request.description());
+//    }
 }

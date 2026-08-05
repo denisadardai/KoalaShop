@@ -1,12 +1,11 @@
 package com.example.KoalaShop.dto.request;
 
-import java.util.List;
+import java.math.BigDecimal;
 
-public record OrderRequest(
-        String orderNumber,
-        Long userId,
-        Long addressId,
-        List<OrderItemRequest> items
-) {
+public record OrderRequest(BigDecimal discount, BigDecimal shippingCost, PaymentMethod paymentMethod, AddressRequest shippingAddress) {
+    public enum PaymentMethod {
+        CREDIT_CARD,
+        PAYPAL,
+        CASH_ON_DELIVERY
+    }
 }
-

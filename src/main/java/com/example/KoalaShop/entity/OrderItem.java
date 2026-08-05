@@ -53,6 +53,9 @@ public class OrderItem extends BaseEntity {
     @Column(nullable = false, length = 100)
     private String categoryName;
 
+    @Column(nullable = false, length = 100)
+    private String subcategoryName;
+
     @Column(nullable = false, precision = 8, scale = 3)
     private BigDecimal weight;
 

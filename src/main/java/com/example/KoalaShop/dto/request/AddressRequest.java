@@ -11,8 +11,7 @@ public record AddressRequest(
         Boolean defaultAddress,
         String phoneNumber,
         String recipientFirstName,
-        String recipientLastName,
-        Long userId
+        String recipientLastName
 ) {
 }
 

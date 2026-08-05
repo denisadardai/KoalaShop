@@ -2,6 +2,7 @@ package com.example.KoalaShop.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.HashSet;
 import java.util.Set;

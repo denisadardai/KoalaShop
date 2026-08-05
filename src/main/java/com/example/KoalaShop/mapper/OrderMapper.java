@@ -1,15 +1,11 @@
 package com.example.KoalaShop.mapper;
 
-import com.example.KoalaShop.dto.request.OrderRequest;
 import com.example.KoalaShop.dto.response.OrderItemResponse;
 import com.example.KoalaShop.dto.response.OrderResponse;
 import com.example.KoalaShop.entity.Address;
 import com.example.KoalaShop.entity.Order;
-import com.example.KoalaShop.entity.OrderStatus;
 import com.example.KoalaShop.entity.User;
 
-import java.math.BigDecimal;
-import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -45,28 +41,8 @@ public final class OrderMapper {
         );
     }
 
-    public static Order toEntity(OrderRequest request, User user, Address address) {
-        if (request == null) {
-            return null;
-        }
 
-        return Order.builder()
-                .orderNumber(request.orderNumber())
-                .status(OrderStatus.PENDING)
-                .subtotal(BigDecimal.ZERO)
-                .shippingCost(BigDecimal.ZERO)
-                .discount(BigDecimal.ZERO)
-                .total(BigDecimal.ZERO)
-                .placedAt(Instant.now())
-                .user(user)
-                .shippingAddress(address)
-                .build();
-    }
-
-    public static void update(Order order, OrderRequest request, User user, Address address) {
-        if (request.orderNumber() != null) {
-            order.setOrderNumber(request.orderNumber());
-        }
+    public static void update(Order order, User user, Address address) {
         if (user != null) {
             order.setUser(user);
         }

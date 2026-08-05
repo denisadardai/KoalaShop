@@ -1,7 +1,6 @@
 package com.example.KoalaShop.dto.response;
 
 import java.math.BigDecimal;
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 public record ProductResponse(
@@ -14,7 +13,8 @@ public record ProductResponse(
         Boolean active,
         BigDecimal weight,
         String imageUrl,
-        String category,
+        String mainCategory,
+        String subcategory,
         String brand,
         LocalDateTime createdAt,
         LocalDateTime updatedAt

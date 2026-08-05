@@ -2,6 +2,8 @@ package com.example.KoalaShop.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
 
@@ -22,6 +24,12 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@SQLDelete(sql = """
+    UPDATE products
+    SET deleted = true
+    WHERE id = ?
+    """)
+@SQLRestriction("deleted = false")
 public class Product extends BaseEntity {
 
     @Column(nullable = false, length = 200)
@@ -33,6 +41,9 @@ public class Product extends BaseEntity {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
+    @Enumerated(EnumType.STRING)
+    private PriceCurrency currency;
+
     @Column(nullable = false)
     private Integer stockQuantity;
 
@@ -41,7 +52,11 @@ public class Product extends BaseEntity {
 
     @Builder.Default
     @Column(nullable = false)
-    private Boolean active = true; //pt soft delete (cand e false e disabled - nu mai e pe stoc)
+    private Boolean active = true; //pt out of stock (cand e false e disabled - nu mai e pe stoc)
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean deleted = false;
     /**
      * Greutatea în kilograme.
      * Exemplu:
@@ -50,6 +65,9 @@ public class Product extends BaseEntity {
      */
     @Column(precision = 8, scale = 3)
     private BigDecimal weight;
+
+    @Column(nullable = false, length = 100)
+    private String unitOfMeasure; // unitatea de masura (ex: kg, g)
 
     /**
      * URL-ul imaginii principale.
@@ -66,13 +84,9 @@ public class Product extends BaseEntity {
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_product_category")
     )
+
     private Category category;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(
-            name = "brand_id",
-            nullable = false,
-            foreignKey = @ForeignKey(name = "fk_product_brand")
-    )
+    @Enumerated(EnumType.STRING)
     private Brand brand;
 }

@@ -2,6 +2,7 @@ package com.example.KoalaShop.mapper;
 
 import com.example.KoalaShop.dto.request.OrderItemRequest;
 import com.example.KoalaShop.dto.response.OrderItemResponse;
+import com.example.KoalaShop.entity.Brand;
 import com.example.KoalaShop.entity.Order;
 import com.example.KoalaShop.entity.OrderItem;
 import com.example.KoalaShop.entity.Product;
@@ -40,8 +41,9 @@ public final class OrderItemMapper {
 
         String productName = product == null ? null : product.getName();
         String sku = product == null ? null : product.getSku();
-        String brand = product == null || product.getBrand() == null ? null : product.getBrand().getName();
-        String category = product == null || product.getCategory() == null ? null : product.getCategory().getName();
+        Brand brand = product == null || product.getBrand() == null ? null : product.getBrand();
+        String category = product == null || product.getCategory() == null ? null : product.getCategory().getMainCategory().getDisplayName();
+        String subcategory = product == null || product.getCategory() == null ? null : product.getCategory().getSubcategory().getDisplayName();
         BigDecimal unitPrice = product == null ? BigDecimal.ZERO : product.getPrice();
         BigDecimal weight = product == null ? BigDecimal.ZERO : product.getWeight();
         Integer qty = request.quantity() == null ? 0 : request.quantity();
@@ -51,8 +53,9 @@ public final class OrderItemMapper {
                 .product(product)
                 .productName(productName == null ? "" : productName)
                 .productSku(sku == null ? "" : sku)
-                .brandName(brand == null ? "" : brand)
+                .brandName(brand == null ? "" : brand.getDisplayName())
                 .categoryName(category == null ? "" : category)
+                .subcategoryName(subcategory)
                 .weight(weight)
                 .unitPrice(unitPrice)
                 .quantity(qty)
@@ -62,13 +65,15 @@ public final class OrderItemMapper {
         return item;
     }
 
+
     public static void update(OrderItem item, OrderItemRequest request, Product product) {
         item.setProduct(product);
         if (product != null) {
             item.setProductName(product.getName());
             item.setProductSku(product.getSku());
-            item.setBrandName(product.getBrand() == null ? null : product.getBrand().getName());
-            item.setCategoryName(product.getCategory() == null ? null : product.getCategory().getName());
+            item.setBrandName(product.getBrand() == null ? null : product.getBrand().getDisplayName());
+            item.setCategoryName(product.getCategory() == null ? null : product.getCategory().getMainCategory().getDisplayName());
+            item.setSubcategoryName(product.getCategory() == null ? null : product.getCategory().getSubcategory().getDisplayName());
             item.setUnitPrice(product.getPrice());
             item.setWeight(product.getWeight());
         }
